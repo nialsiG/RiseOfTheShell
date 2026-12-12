@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dqwrhmytfg8x1"]
+
+[ext_resource type="Script" uid="uid://cx7e6e6j3bao4" path="res://scenes/nodes2D/player/player_character.gd" id="1_p0rs2"]
+[ext_resource type="Texture2D" uid="uid://btyyiam1qckdu" path="res://art/crab.png" id="2_p0rs2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f61wl"]
+radius = 136.23509
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p0rs2"]
+radius = 20.0
+
+[node name="PlayerCharacter" type="CharacterBody2D" unique_id=1375812072]
+collision_mask = 3
+floor_max_angle = 0.87266463
+script = ExtResource("1_p0rs2")
+
+[node name="RallyArea2D" type="Area2D" parent="." unique_id=390126155]
+collision_layer = 0
+collision_mask = 4
+
+[node name="RallyCollisionShape2D" type="CollisionShape2D" parent="RallyArea2D" unique_id=1084414440]
+shape = SubResource("CircleShape2D_f61wl")
+debug_color = Color(0.8308428, 0.39368165, 0.057126284, 0.41960785)
+
+[node name="AnimationComponent" type="Node2D" parent="." unique_id=2028450525]
+unique_name_in_owner = true
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimationComponent" unique_id=1612153518]
+texture = ExtResource("2_p0rs2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=97626876]
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_p0rs2")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1955777781]
+
+[connection signal="body_entered" from="RallyArea2D" to="." method="_on_rally_area_2d_body_entered"]

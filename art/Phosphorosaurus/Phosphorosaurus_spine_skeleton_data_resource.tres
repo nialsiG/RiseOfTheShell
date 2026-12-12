@@ -1,0 +1,9 @@
+[gd_resource type="SpineSkeletonDataResource" format=3 uid="uid://batfblo46okj7"]
+
+[ext_resource type="SpineAtlasResource" uid="uid://drad37d51wpgo" path="res://assets/anim/Phosphorosaurus/phosphorosaurus.atlas" id="1_kqnkt"]
+[ext_resource type="SpineSkeletonFileResource" uid="uid://kshoumx2knjp" path="res://assets/anim/Phosphorosaurus/spine.skel" id="2_puk7s"]
+
+[resource]
+atlas_res = ExtResource("1_kqnkt")
+skeleton_file_res = ExtResource("2_puk7s")
+default_mix = 0.2

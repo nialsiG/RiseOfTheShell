@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://drad37d51wpgo"
+path="res://.godot/imported/phosphorosaurus.atlas-95bfa496a4b5d07f4b158e2fde3bdf0c.spatlas"
+
+[deps]
+
+source_file="res://art/Phosphorosaurus/phosphorosaurus.atlas"
+dest_files=["res://.godot/imported/phosphorosaurus.atlas-95bfa496a4b5d07f4b158e2fde3bdf0c.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

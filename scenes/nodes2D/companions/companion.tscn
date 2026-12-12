@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b7vb21akx2yeg"]
+
+[ext_resource type="Script" uid="uid://iiale21duga" path="res://scenes/nodes2D/companions/companion.gd" id="1_v7te2"]
+[ext_resource type="Texture2D" uid="uid://btyyiam1qckdu" path="res://art/crab.png" id="2_mhf42"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f61wl"]
+radius = 19.104973
+
+[node name="Companion" type="CharacterBody2D" unique_id=649796483]
+collision_layer = 4
+collision_mask = 6
+script = ExtResource("1_v7te2")
+
+[node name="AnimationComponent" type="Node2D" parent="." unique_id=283720363]
+unique_name_in_owner = true
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimationComponent" unique_id=2074241566]
+texture = ExtResource("2_mhf42")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=457331529]
+position = Vector2(0, -6)
+shape = SubResource("CircleShape2D_f61wl")

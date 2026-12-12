@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://kshoumx2knjp"
+path="res://.godot/imported/spine.skel-9334bd9bec90ea0a32c0b22f4819725d.spskel"
+
+[deps]
+
+source_file="res://art/Phosphorosaurus/spine.skel"
+dest_files=["res://.godot/imported/spine.skel-9334bd9bec90ea0a32c0b22f4819725d.spskel"]
+
+[params]
+
