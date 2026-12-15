@@ -7,17 +7,23 @@ class_name PlayerCharacter
 @export var deceleration: float = 50.0
 
 @onready var animation_component: Node2D = %AnimationComponent
+@onready var state_machine: StateMachine = %StateMachine
 
 var destination: float
+var is_moving: bool = false
 
 func _ready():
 	destination = global_position.x
+	add_to_group("preys")
+
 
 func _process(delta):
 	# gravity
 	if !is_on_floor() and velocity.y < speed_threshold:
 		velocity += Vector2(0.0, 5.0)
 	# movement
+	if !is_moving:
+		return
 	if destination - global_position.x > target_distance_threshold:
 		velocity += Vector2(acceleration, 0.0)
 		if animation_component.scale.x < 0:
@@ -32,6 +38,8 @@ func _process(delta):
 			velocity.x = -speed_threshold
 	else:
 		if velocity == Vector2.ZERO:
+			is_moving = false
+			state_machine.TransitionToState("PreyIdle")
 			return
 		if velocity.x > 0.0:
 			velocity -= Vector2(deceleration, 0.0)
@@ -53,6 +61,12 @@ func _physics_process(delta):
 
 func MoveTo(x: float):
 	destination = x
+	is_moving = true
+	state_machine.TransitionToState("PreyMove")
+
+
+func Hit(amount: int):
+	pass
 
 
 func _on_rally_area_2d_body_entered(body):

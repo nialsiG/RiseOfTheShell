@@ -1,0 +1,9 @@
+[gd_resource type="SpineSkeletonDataResource" format=3 uid="uid://ddy6us4vk0byd"]
+
+[ext_resource type="SpineAtlasResource" uid="uid://bhoen54yug06w" path="res://art/Palaeopagurus/hermit_crab.atlas" id="1_3kghr"]
+[ext_resource type="SpineSkeletonFileResource" uid="uid://cy4xs3lnp4pgk" path="res://art/Palaeopagurus/spine.skel" id="2_521st"]
+
+[resource]
+atlas_res = ExtResource("1_3kghr")
+skeleton_file_res = ExtResource("2_521st")
+default_mix = 0.2

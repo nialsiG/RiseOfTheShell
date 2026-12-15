@@ -6,7 +6,7 @@ class_name PredatorManager
 @onready var timer: Timer = $Timer
 
 func _ready():
-	timer.start(spawn_time)
+	#timer.start(spawn_time)
 	timer.timeout.connect(Spawn)
 
 func Spawn():

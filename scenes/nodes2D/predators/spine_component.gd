@@ -17,6 +17,10 @@ func PlayBite():
 func PlaySwim():
 	Play("Swim")
 
+func PlayMove():
+	Play("Move")
+
+
 func SetSkin(skin: String):
 	var new_skin: SpineSkin = skeleton_data_res.find_skin(skin)
 	if !new_skin:

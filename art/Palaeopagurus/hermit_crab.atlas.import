@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://bhoen54yug06w"
+path="res://.godot/imported/hermit_crab.atlas-467214a2fb7790a1ceb3a6c8d0a48f60.spatlas"
+
+[deps]
+
+source_file="res://art/Palaeopagurus/hermit_crab.atlas"
+dest_files=["res://.godot/imported/hermit_crab.atlas-467214a2fb7790a1ceb3a6c8d0a48f60.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

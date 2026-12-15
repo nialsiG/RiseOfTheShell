@@ -4,31 +4,75 @@
 [ext_resource type="SpineSkeletonDataResource" uid="uid://batfblo46okj7" path="res://art/Phosphorosaurus/Phosphorosaurus_spine_skeleton_data_resource.tres" id="2_lqbue"]
 [ext_resource type="Script" uid="uid://cgtyfbwpkcsn1" path="res://scenes/nodes2D/predators/spine_component.gd" id="3_xemph"]
 [ext_resource type="Script" uid="uid://csueahbcpnx2u" path="res://scenes/nodes2D/predators/move_component.gd" id="4_48e7b"]
+[ext_resource type="Script" uid="uid://dvg7f87qyak1m" path="res://scenes/nodes2D/predators/attack_component.gd" id="5_8rc15"]
+[ext_resource type="Script" uid="uid://b40608g6c2887" path="res://scenes/nodes/state_machine.gd" id="6_wek5y"]
+[ext_resource type="Script" uid="uid://b8ghoc0443bfo" path="res://scenes/nodes/states/predator_idle.gd" id="7_ywp2u"]
+[ext_resource type="Script" uid="uid://c7tty08qtblo2" path="res://scenes/nodes/states/predator_chase.gd" id="8_2ofv5"]
+[ext_resource type="Script" uid="uid://cuorjrnhhku3g" path="res://scenes/nodes/states/predator_attack.gd" id="9_n4k44"]
+[ext_resource type="Script" uid="uid://bh40jamdvdouo" path="res://scenes/nodes/states/predator_swim.gd" id="10_5geoa"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f61wl"]
+radius = 27.073973
 
 [node name="Predator" type="CharacterBody2D" unique_id=1719299816]
+collision_layer = 0
+collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_rb5bk")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=93029771]
 unique_name_in_owner = true
+target_desired_distance = 50.0
 
 [node name="SpineComponent" type="SpineSprite" parent="." unique_id=1692199216]
 skeleton_data_res = ExtResource("2_lqbue")
 preview_skin = "Skin_A"
-preview_animation = "Swim"
+preview_animation = "Bite"
 preview_frame = false
 preview_time = 0.0
 unique_name_in_owner = true
 script = ExtResource("3_xemph")
 
+[node name="AttackComponent" type="Node2D" parent="SpineComponent" unique_id=834344908]
+unique_name_in_owner = true
+show_behind_parent = true
+position = Vector2(-31.200012, 6.5999985)
+script = ExtResource("5_8rc15")
+
+[node name="HurtBox" type="Area2D" parent="SpineComponent/AttackComponent" unique_id=858911109]
+collision_layer = 0
+collision_mask = 16
+input_pickable = false
+
+[node name="HurtBoxCollisionShape2D" type="CollisionShape2D" parent="SpineComponent/AttackComponent/HurtBox" unique_id=1760753392]
+unique_name_in_owner = true
+shape = SubResource("CircleShape2D_f61wl")
+
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=361849580]
 unique_name_in_owner = true
-polygon = PackedVector2Array(-45, -8, 2, -15, 88, -20, 278, -9, 327, 25, 32, 45, -51, 13)
+polygon = PackedVector2Array(-48, -2, 89, -16, 282, -7, 316, 27, 63, 42, -48, 14)
 
 [node name="MoveComponent" type="Node2D" parent="." unique_id=1762226959 node_paths=PackedStringArray("movable_character")]
 unique_name_in_owner = true
 script = ExtResource("4_48e7b")
 movable_character = NodePath("..")
+move_speed = 200.0
 
-[node name="Timer" type="Timer" parent="." unique_id=535809163]
+[node name="StateMachine" type="Node" parent="." unique_id=1122806140 node_paths=PackedStringArray("initial_state")]
 unique_name_in_owner = true
+script = ExtResource("6_wek5y")
+initial_state = NodePath("PredatorIdle")
+
+[node name="PredatorIdle" type="Node" parent="StateMachine" unique_id=1810564231]
+script = ExtResource("7_ywp2u")
+
+[node name="PredatorSwim" type="Node" parent="StateMachine" unique_id=1900584660]
+script = ExtResource("10_5geoa")
+
+[node name="PredatorChase" type="Node" parent="StateMachine" unique_id=1582123405]
+script = ExtResource("8_2ofv5")
+
+[node name="PredatorAttack" type="Node" parent="StateMachine" unique_id=221822886]
+script = ExtResource("9_n4k44")
+
+[connection signal="body_entered" from="SpineComponent/AttackComponent/HurtBox" to="SpineComponent/AttackComponent" method="_on_hurt_box_body_entered"]

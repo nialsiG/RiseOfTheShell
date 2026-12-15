@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://835wbaqarqnu"]
+
+[ext_resource type="Script" uid="uid://f3qu1kvnb7r2" path="res://scenes/nodes2D/companions/companion_factory.gd" id="1_21djm"]
+
+[node name="CompanionFactory" type="Node2D" unique_id=1858107372]
+script = ExtResource("1_21djm")

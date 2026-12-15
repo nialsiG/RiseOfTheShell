@@ -10,10 +10,12 @@ class_name Companion
 
 var leader: CharacterBody2D
 
+func Initiate():
+	add_to_group("preys")
+
 func _process(delta):
 	if velocity.length_squared() > pow(speed_threshold, 2) :
 		velocity = Vector2.ZERO
-		
 	
 	# gravity
 	if !is_on_floor() and velocity.y < speed_threshold:
@@ -54,3 +56,6 @@ func _physics_process(delta):
 		var angle = get_floor_angle()
 		rotation = angle * sign(get_floor_normal().x)
 	move_and_slide()
+
+func Hit(amount: int):
+	pass

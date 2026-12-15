@@ -53,11 +53,13 @@ left_click={
 2d_physics/layer_1="click"
 2d_navigation/layer_1="predators"
 2d_physics/layer_2="ground"
-2d_physics/layer_3="prey"
+2d_physics/layer_3="crabs"
 2d_physics/layer_4="shell"
+2d_physics/layer_5="prey"
 
 [physics]
 
+common/physics_ticks_per_second=30
 3d/physics_engine="Jolt Physics"
 
 [rendering]
