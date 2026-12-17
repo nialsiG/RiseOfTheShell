@@ -115,7 +115,7 @@ func CheckTarget() -> bool:
 	else:
 		return false
 
-func CheckDistance(target: Vector2):
+func CheckDistance(_target: Vector2):
 	# check if object has been erased
 	if current_target != null:
 		if !weak_ref:

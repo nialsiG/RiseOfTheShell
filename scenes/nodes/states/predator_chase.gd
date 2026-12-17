@@ -25,13 +25,17 @@ func PhysicsUpdate(delta: float):
 	if timer > 1.0:
 		FindClosestPrey()
 
-func OnTargetReached(target: Node2D):
+func OnTargetReached(_target: Node2D):
 	if move_component.CheckTarget():
 		transition.emit("PredatorAttack")
 
 func FindClosestPrey():
 	var current_x = predator.global_position.x
 	var preys = get_tree().get_nodes_in_group("preys")
+	if preys.size() < 1:
+		var player = get_tree().get_first_node_in_group("player")
+		SetTarget(player)
+		return
 	var closest_dist: float = 99999999999.0
 	var closest_prey: Node2D
 	for prey in preys:

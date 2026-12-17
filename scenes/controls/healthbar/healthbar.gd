@@ -5,8 +5,8 @@ class_name HealthBar
 
 signal Death
 
-func SetHealth(value: int, max: int): 
-	progress_bar.max_value = float(max)
+func SetHealth(value: int, max_value: int): 
+	progress_bar.max_value = float(max_value)
 	progress_bar.value = float(value)
 
 func LoseHealth(amount: int):

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="UpgradeResource" format=3 uid="uid://b2rvs6m6u3ejy"]
+
+[ext_resource type="Script" uid="uid://sc1tedjm4fhf" path="res://resources/data/upgrades/upgrade_resource.gd" id="1_dedxp"]
+[ext_resource type="Texture2D" uid="uid://bphvdjd6n80xf" path="res://art/shells/thick_shell.png" id="2_cik6i"]
+
+[resource]
+script = ExtResource("1_dedxp")
+upgrade = "thick_shell"
+texture = ExtResource("2_cik6i")
+skin = "B"
+metadata/_custom_type_script = "uid://sc1tedjm4fhf"

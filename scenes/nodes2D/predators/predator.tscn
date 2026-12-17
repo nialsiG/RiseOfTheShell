@@ -26,6 +26,7 @@ target_desired_distance = 50.0
 
 [node name="SpineComponent" type="SpineSprite" parent="." unique_id=1692199216]
 skeleton_data_res = ExtResource("2_lqbue")
+update_mode = 1
 preview_skin = "Skin_A"
 preview_animation = "Bite"
 preview_frame = false

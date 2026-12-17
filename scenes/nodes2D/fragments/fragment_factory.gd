@@ -3,14 +3,17 @@ class_name FragmentFractory
 
 @export var fragment_texture_array: Array[Texture2D]
 
-const SHELL_FRAGMENT = preload("uid://dilauxuygkkl4")
+const FRAGMENT = preload("uid://dilauxuygkkl4")
 
 func _ready():
 	SignalManager.SpawnFragments.connect(SpawnFragments)
 
-func SpawnFragments(amount: int, origin: Vector2):
+func SpawnFragments(amount: int, x: float):
 	for i in amount:
-		var instance: ShellFragment = SHELL_FRAGMENT.instantiate()
-		add_child(instance)
-		instance.SetTexture(fragment_texture_array.pick_random())
-		instance.position = origin + Vector2(randf_range(-10.0, 10.0), -50)
+		call_deferred("SpawnFragment", x)
+
+func SpawnFragment(x: float):
+	var instance: Fragment = FRAGMENT.instantiate()
+	add_child(instance)
+	instance.SetTexture(fragment_texture_array.pick_random())
+	instance.SpawnAt(x + randf_range(-30, 30))

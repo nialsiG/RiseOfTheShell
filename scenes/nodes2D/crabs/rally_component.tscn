@@ -9,11 +9,13 @@ radius = 136.23509
 script = ExtResource("1_k0rxy")
 
 [node name="RallyArea2D" type="Area2D" parent="." unique_id=1590750848]
+unique_name_in_owner = true
 collision_layer = 0
-collision_mask = 4
+collision_mask = 12
 
 [node name="RallyCollisionShape2D" type="CollisionShape2D" parent="RallyArea2D" unique_id=419480689]
 shape = SubResource("CircleShape2D_crure")
 debug_color = Color(0.8308428, 0.39368165, 0.057126284, 0.41960785)
 
+[connection signal="area_entered" from="RallyArea2D" to="." method="_on_rally_area_2d_area_entered"]
 [connection signal="body_entered" from="RallyArea2D" to="." method="_on_rally_area_2d_body_entered"]

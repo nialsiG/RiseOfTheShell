@@ -2,6 +2,16 @@
 
 [ext_resource type="Script" uid="uid://f7ps55oc2w2q" path="res://scenes/controls/menu/menu.gd" id="1_ytlol"]
 
+[sub_resource type="Gradient" id="Gradient_ytlol"]
+colors = PackedColorArray(0.88, 0.71558666, 0.36080003, 1, 0.68, 0.9413333, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_s0j23"]
+gradient = SubResource("Gradient_ytlol")
+fill_from = Vector2(1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f5uxd"]
+texture = SubResource("GradientTexture2D_s0j23")
+
 [node name="Menu" type="Control" unique_id=72756869]
 layout_mode = 3
 anchors_preset = 15
@@ -18,6 +28,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_f5uxd")
 
 [node name="StartButton" type="Button" parent="." unique_id=2062024399]
 layout_mode = 1
@@ -34,4 +45,5 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "start"
 
+[connection signal="mouse_entered" from="StartButton" to="." method="_on_button_mouse_entered"]
 [connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]

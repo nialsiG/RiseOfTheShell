@@ -11,7 +11,7 @@ var crab: Crab
 func _ready():
 	crab = $".."
 
-func _process(delta):
+func _process(_delta):
 	if crab.velocity.length_squared() > pow(crab.move_speed, 3) :
 		crab.velocity = Vector2.ZERO
 	# gravity
@@ -52,7 +52,7 @@ func _process(delta):
 		return
 
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	if crab.is_on_floor():
 		var angle = crab.get_floor_angle()
 		crab.rotation = angle * sign(crab.get_floor_normal().x)

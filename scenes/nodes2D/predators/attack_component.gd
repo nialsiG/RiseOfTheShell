@@ -4,8 +4,8 @@ class_name AttackComponent
 @onready var parent = $".."
 @onready var hurt_box_collision_shape_2d: CollisionShape2D = %HurtBoxCollisionShape2D
 
-@export var attack: int = 10
-@export var attack_duration: float = 1.0
+@export var attack: int
+@export var attack_duration: float = 0.2
 
 var attack_range: float
 

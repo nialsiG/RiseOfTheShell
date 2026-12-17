@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dilauxuygkkl4"]
+
+[ext_resource type="Script" uid="uid://dkyxefjaexbom" path="res://scenes/nodes2D/fragments/fragment.gd" id="1_dkntc"]
+[ext_resource type="Texture2D" uid="uid://cja5ii5i6uole" path="res://art/fragments/fragment_1.png" id="2_0fmsx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f61wl"]
+size = Vector2(8, 8)
+
+[node name="Fragment" type="Area2D" unique_id=375960690]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_dkntc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1898379118]
+unique_name_in_owner = true
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_0fmsx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1587851015]
+shape = SubResource("RectangleShape2D_f61wl")

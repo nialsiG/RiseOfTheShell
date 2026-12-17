@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://dy7ce7ufcr7jf"]
+
+[ext_resource type="LabelSettings" uid="uid://bd2bhjft76f37" path="res://resources/labels/fragment_label.tres" id="1_1w56f"]
+[ext_resource type="Script" uid="uid://cqvsmp5wji1bt" path="res://scenes/controls/overlay/fragment_score_widget.gd" id="1_hx6eq"]
+[ext_resource type="Texture2D" uid="uid://do1vgeplqe51a" path="res://art/fragments/fragment_7.png" id="1_xljcb"]
+[ext_resource type="PackedScene" uid="uid://wog33vxcni35" path="res://scenes/controls/overlay/upgrade_menu.tscn" id="4_fw8d4"]
+
+[node name="Overlay" type="Control" unique_id=235020280]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FragmentScoreWidget" type="Control" parent="." unique_id=832866699]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -210.0
+offset_bottom = 125.0
+grow_horizontal = 0
+script = ExtResource("1_hx6eq")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="FragmentScoreWidget" unique_id=104159226]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="FragmentScoreWidget/HBoxContainer" unique_id=1840918753]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("1_xljcb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FragmentScoreLabel" type="Label" parent="FragmentScoreWidget/HBoxContainer" unique_id=1588359350]
+unique_name_in_owner = true
+layout_mode = 2
+text = "000"
+label_settings = ExtResource("1_1w56f")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UpgradeMenu" parent="." unique_id=2022445855 instance=ExtResource("4_fw8d4")]
+layout_mode = 1

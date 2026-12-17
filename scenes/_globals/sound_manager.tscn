@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bpiv2sgu43gfh"]
+
+[ext_resource type="Script" uid="uid://4q6q1qtqgcoh" path="res://scenes/_globals/sound_manager.gd" id="1_a620h"]
+
+[node name="SoundManager" type="Node" unique_id=2050223706 node_paths=PackedStringArray("audio_stream_player_bus")]
+script = ExtResource("1_a620h")
+audio_stream_player_bus = [NodePath("AudioStreamPlayer01"), NodePath("AudioStreamPlayer02"), NodePath("AudioStreamPlayer03")]
+
+[node name="AudioStreamPlayer01" type="AudioStreamPlayer" parent="." unique_id=867009439]
+
+[node name="AudioStreamPlayer02" type="AudioStreamPlayer" parent="." unique_id=315112792]
+
+[node name="AudioStreamPlayer03" type="AudioStreamPlayer" parent="." unique_id=814903253]

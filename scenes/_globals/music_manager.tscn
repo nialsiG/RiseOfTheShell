@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cbea68lltm87q"]
+
+[ext_resource type="Script" uid="uid://km1k73k35u0m" path="res://scenes/_globals/music_manager.gd" id="1_0a4nk"]
+[ext_resource type="AudioStream" uid="uid://cl8v1oahcu575" path="res://audio/The White Dove Collective.mp3" id="2_g082p"]
+
+[node name="MusicManager" type="Node" unique_id=1311391791]
+script = ExtResource("1_0a4nk")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=447102202]
+stream = ExtResource("2_g082p")

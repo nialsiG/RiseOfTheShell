@@ -22,8 +22,8 @@ func PlayMove():
 
 
 func SetSkin(skin: String):
-	var new_skin: SpineSkin = skeleton_data_res.find_skin(skin)
-	if !new_skin:
+	var new: SpineSkin = skeleton_data_res.find_skin(skin)
+	if !new:
 		print("SpineAnimationComponent: skin not found (", skin, ")")
 		return
-	get_skeleton().set_skin(new_skin)
+	get_skeleton().set_skin(new)

@@ -18,6 +18,10 @@ config/icon="res://art/icon.svg"
 [autoload]
 
 SignalManager="*uid://dxm8ftvskjon7"
+MusicManager="*uid://cbea68lltm87q"
+SoundManager="*uid://bpiv2sgu43gfh"
+Enums="*uid://b8wgda3clcm78"
+GameSettings="*uid://bcl1jgevfvw4k"
 
 [display]
 

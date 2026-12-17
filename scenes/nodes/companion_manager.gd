@@ -1,7 +1,7 @@
 extends Node
 class_name CompanionManager
 
-@export var spawn_time: float = 30.0
+@export var spawn_time: float = 10.0
 
 @onready var timer: Timer = $Timer
 
@@ -9,13 +9,13 @@ var spawn_rate: int
 
 func _ready():
 	SignalManager.StartGame.connect(OnStartGame)
+	timer.timeout.connect(Spawn)
 
 func OnStartGame():
 	spawn_rate = 1
 	timer.start(spawn_time)
-	timer.timeout.connect(Spawn.bind(spawn_rate))
-	Spawn(200)
+	Spawn(6)
 
-func Spawn(amount: int):
+func Spawn(amount: int = spawn_rate):
 	for i in amount:
 		SignalManager.SpawnCompanion.emit()

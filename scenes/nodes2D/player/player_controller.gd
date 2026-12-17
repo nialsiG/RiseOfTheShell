@@ -37,4 +37,9 @@ func OnStart():
 	var instance: Crab = PLAYER.instantiate()
 	add_child(instance)
 	instance.Initiate()
+	instance.position = Vector2(-300, -200)
 	player = instance
+	player.DeathSignal.connect(OnPlayerDeath)
+
+func OnPlayerDeath():
+	SignalManager.GameOver.emit()

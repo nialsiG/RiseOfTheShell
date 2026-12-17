@@ -24,16 +24,20 @@
 [ext_resource type="Texture2D" uid="uid://4kwrunu1rore" path="res://art/fragments/fragment_14.png" id="21_grq7n"]
 [ext_resource type="Texture2D" uid="uid://csqt64v3s6tem" path="res://art/fragments/fragment_15.png" id="22_sa43y"]
 [ext_resource type="Texture2D" uid="uid://d3ml02xa0cfx1" path="res://art/fragments/fragment_16.png" id="23_led2k"]
+[ext_resource type="PackedScene" uid="uid://dy7ce7ufcr7jf" path="res://scenes/controls/overlay/overlay.tscn" id="24_s0j23"]
+[ext_resource type="PackedScene" uid="uid://csfuiv4vr75hm" path="res://scenes/controls/menu/retry_menu.tscn" id="26_s0j23"]
 
 [node name="main" type="Node" unique_id=1960112373]
 
 [node name="PredatorManager" type="Node" parent="." unique_id=564614622]
 script = ExtResource("1_k0gws")
+spawn_time = 30.0
 
 [node name="Timer" type="Timer" parent="PredatorManager" unique_id=141274672]
 
 [node name="CompanionManager" type="Node" parent="." unique_id=1643258029]
 script = ExtResource("1_jdj4c")
+spawn_time = 5.0
 
 [node name="Timer" type="Timer" parent="CompanionManager" unique_id=356785309]
 
@@ -56,6 +60,18 @@ tile_set = ExtResource("1_racj0")
 
 [node name="CompanionFactory" parent="world/MiddleParallax/GroundTilemap" unique_id=1858107372 instance=ExtResource("5_oky2m")]
 
+[node name="Marker2D" type="Marker2D" parent="world/MiddleParallax/GroundTilemap/CompanionFactory" unique_id=475742590]
+position = Vector2(-1601, -27)
+
+[node name="Marker2D2" type="Marker2D" parent="world/MiddleParallax/GroundTilemap/CompanionFactory" unique_id=1882824732]
+position = Vector2(-1170, 87)
+
+[node name="Marker2D3" type="Marker2D" parent="world/MiddleParallax/GroundTilemap/CompanionFactory" unique_id=2021062345]
+position = Vector2(995, 20)
+
+[node name="Marker2D4" type="Marker2D" parent="world/MiddleParallax/GroundTilemap/CompanionFactory" unique_id=1315606318]
+position = Vector2(1673, -33)
+
 [node name="PlayerController" parent="world/MiddleParallax/GroundTilemap" unique_id=802531994 instance=ExtResource("6_nfwmu")]
 
 [node name="FragmentFactory" type="Node2D" parent="world/MiddleParallax/GroundTilemap" unique_id=1842148888]
@@ -67,4 +83,8 @@ scroll_scale = Vector2(0.9, 0.9)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2101463082]
 
+[node name="Overlay" parent="CanvasLayer" unique_id=235020280 instance=ExtResource("24_s0j23")]
+
 [node name="Menu" parent="CanvasLayer" unique_id=72756869 instance=ExtResource("9_nfwmu")]
+
+[node name="RetryMenu" parent="CanvasLayer" unique_id=1748937810 instance=ExtResource("26_s0j23")]

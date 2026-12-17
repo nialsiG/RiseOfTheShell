@@ -10,13 +10,13 @@ var spawn_rate: int
 
 func _ready():
 	SignalManager.StartGame.connect(Initiate)
+	timer.timeout.connect(Spawn)
 
 func Initiate():
 	spawn_rate = 1
 	timer.start(spawn_time)
-	timer.timeout.connect(Spawn.bind(spawn_rate))
-	Spawn(30)
+	#Spawn(30)
 
-func Spawn(amount: int):
+func Spawn(amount: int = spawn_rate):
 	for i in amount:
 		SignalManager.SpawnPredator.emit()
