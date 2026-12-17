@@ -29,6 +29,6 @@ func TransitionToState(new_state_name):
 	if current_state:
 		current_state.OnStateExit()
 	# enter next state
-	print(str(current_state), " -> ", str(new_state))
+	#print(str(current_state), " -> ", str(new_state))
 	current_state = new_state
 	new_state.OnStateEnter()

@@ -15,5 +15,4 @@ func _on_detection_box_body_entered(body):
 	if !move_component.weak_ref.get_ref():
 		return
 	if body == move_component.current_target:
-		print("target reached!")
 		state_machine.TransitionToState("PredatorAttack")

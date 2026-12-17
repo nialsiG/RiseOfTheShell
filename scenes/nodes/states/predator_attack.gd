@@ -30,7 +30,6 @@ func Attack():
 	await get_tree().create_timer(attack_delay).timeout
 	attack_component.Attack()
 	await spine_component.animation_completed
-	print("completed !", move_component.CheckTarget())
 	if move_component.CheckTarget():
 		transition.emit("PredatorChase")
 	else:

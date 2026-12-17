@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bggtqilpiexsj"]
+
+[ext_resource type="Script" uid="uid://btmpgva6gntkk" path="res://scenes/controls/healthbar/healthbar.gd" id="1_1o3s2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_67su3"]
+bg_color = Color(0.93436176, 0.40746802, 0.51451653, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="Healthbar" type="Control" unique_id=1260660606]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("1_1o3s2")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1043103639]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -16.0
+offset_right = 16.0
+offset_bottom = 4.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_67su3")
+value = 50.0
+show_percentage = false

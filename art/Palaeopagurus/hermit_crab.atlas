@@ -1,30 +1,34 @@
 hermit_crab.png
-size:189,269
+size:244,266
 filter:Linear,Linear
 pma:true
 BACKARM Merged
-bounds:71,58,75,55
+bounds:143,189,75,55
+rotate:90
 BACKLEG_1 Merged
-bounds:143,214,53,43
-rotate:90
+bounds:189,2,53,43
 BACKLEG_2 Merged
-bounds:143,143,69,39
-rotate:90
+bounds:118,2,69,39
 BODY Merged
-bounds:2,49,67,64
-EYEBROW
-bounds:58,24,23,10
+bounds:118,43,67,64
 rotate:90
+EYEBROW
+bounds:143,121,23,10
 EYELIDS Merged
-bounds:149,43,28,28
+bounds:184,47,28,28
 EYES
-bounds:149,13,28,28
+bounds:214,47,28,28
 FOREARM Merged
-bounds:71,2,76,54
+bounds:143,133,76,54
 FORELEG_1 Merged
-bounds:2,4,54,43
+bounds:184,77,54,43
+rotate:90
 FORELEG_2 Merged
-bounds:148,73,68,39
+bounds:200,196,68,39
+rotate:90
+SHELL_A Merged
+bounds:2,9,101,114
+offsets:1,1,102,115
 rotate:90
 SHELL_B Merged
-bounds:2,115,139,152
+bounds:2,112,139,152

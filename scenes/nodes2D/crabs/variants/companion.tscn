@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://denrmvqp51h7c"]
+
+[ext_resource type="PackedScene" uid="uid://b7vb21akx2yeg" path="res://scenes/nodes2D/crabs/crab.tscn" id="1_8ceje"]
+
+[node name="Companion" unique_id=649796483 instance=ExtResource("1_8ceje")]

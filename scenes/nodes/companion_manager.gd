@@ -8,15 +8,14 @@ class_name CompanionManager
 var spawn_rate: int
 
 func _ready():
-	pass
+	SignalManager.StartGame.connect(OnStartGame)
 
 func OnStartGame():
 	spawn_rate = 1
 	timer.start(spawn_time)
 	timer.timeout.connect(Spawn.bind(spawn_rate))
-	Spawn(10)
+	Spawn(200)
 
 func Spawn(amount: int):
 	for i in amount:
-		print("CompanionManager: Spawn")
 		SignalManager.SpawnCompanion.emit()

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c1k3hrw8wpf2w"]
+
+[ext_resource type="Script" uid="uid://cy37aa3kpf02b" path="res://scenes/nodes2D/crabs/crab_move_component.gd" id="1_3n624"]
+
+[node name="CrabMoveComponent" type="Node2D" unique_id=881577581]
+script = ExtResource("1_3n624")

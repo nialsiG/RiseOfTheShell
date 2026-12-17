@@ -1,10 +1,6 @@
 [gd_scene format=3 uid="uid://de7wwmpgyd1xn"]
 
 [ext_resource type="Script" uid="uid://i4jeb125nu5j" path="res://scenes/nodes2D/predators/predator_factory.gd" id="1_gbdwx"]
-[ext_resource type="PackedScene" uid="uid://b3mk645kkn5lf" path="res://scenes/nodes2D/predators/predator.tscn" id="2_ihwnd"]
 
 [node name="PredatorFactory" type="Node2D" unique_id=1483005200]
 script = ExtResource("1_gbdwx")
-
-[node name="Predator" parent="." unique_id=1719299816 instance=ExtResource("2_ihwnd")]
-position = Vector2(286, -296)

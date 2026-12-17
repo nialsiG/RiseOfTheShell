@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://b7vb21akx2yeg"]
+
+[ext_resource type="Script" uid="uid://iiale21duga" path="res://scenes/nodes2D/crabs/crab.gd" id="1_cpkae"]
+[ext_resource type="PackedScene" uid="uid://c1k3hrw8wpf2w" path="res://scenes/nodes2D/crabs/crab_move_component.tscn" id="2_7pcwr"]
+[ext_resource type="SpineSkeletonDataResource" uid="uid://ddy6us4vk0byd" path="res://art/Palaeopagurus/paleopagurus_spine_skeleton_data_resource.tres" id="2_j5j0p"]
+[ext_resource type="Script" uid="uid://cgtyfbwpkcsn1" path="res://scenes/nodes2D/predators/spine_component.gd" id="3_lpdl2"]
+[ext_resource type="Script" uid="uid://b40608g6c2887" path="res://scenes/nodes/state_machine.gd" id="4_a0w60"]
+[ext_resource type="Script" uid="uid://b072f1oo7hype" path="res://scenes/nodes/states/crab_idle.gd" id="6_j5j0p"]
+[ext_resource type="Script" uid="uid://dc8abdxgb10kf" path="res://scenes/nodes/states/crab_hidden.gd" id="6_y5rvj"]
+[ext_resource type="PackedScene" uid="uid://bggtqilpiexsj" path="res://scenes/controls/healthbar/healthbar.tscn" id="7_4r0cs"]
+[ext_resource type="Script" uid="uid://b2ag3ru3he85t" path="res://scenes/nodes/states/crab_move.gd" id="7_lpdl2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cpkae"]
+radius = 15.0
+
+[node name="Crab" type="CharacterBody2D" unique_id=649796483]
+collision_layer = 20
+collision_mask = 7
+script = ExtResource("1_cpkae")
+
+[node name="CrabMoveComponent" parent="." unique_id=881577581 instance=ExtResource("2_7pcwr")]
+unique_name_in_owner = true
+
+[node name="AnimationComponent" type="Node2D" parent="." unique_id=283720363]
+unique_name_in_owner = true
+
+[node name="SpineComponent" type="SpineSprite" parent="AnimationComponent" unique_id=1420108538]
+skeleton_data_res = ExtResource("2_j5j0p")
+preview_skin = "A"
+preview_animation = "Idle"
+preview_frame = false
+preview_time = 0.0
+unique_name_in_owner = true
+scale = Vector2(0.3, 0.3)
+script = ExtResource("3_lpdl2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1853621916]
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_cpkae")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1736681153 node_paths=PackedStringArray("initial_state")]
+unique_name_in_owner = true
+script = ExtResource("4_a0w60")
+initial_state = NodePath("CrabHidden")
+
+[node name="CrabHidden" type="Node" parent="StateMachine" unique_id=812093018]
+script = ExtResource("6_y5rvj")
+
+[node name="CrabIdle" type="Node" parent="StateMachine" unique_id=1177949272]
+script = ExtResource("6_j5j0p")
+
+[node name="CrabMove" type="Node" parent="StateMachine" unique_id=1722960976]
+script = ExtResource("7_lpdl2")
+
+[node name="Healthbar" parent="." unique_id=1260660606 instance=ExtResource("7_4r0cs")]
+unique_name_in_owner = true

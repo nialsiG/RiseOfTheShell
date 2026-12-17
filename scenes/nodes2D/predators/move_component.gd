@@ -107,13 +107,10 @@ func ResetAnimation():
 func CheckTarget() -> bool:
 	if current_target != null:
 		if !weak_ref:
-			print("false...")
 			return false
 		if (!weak_ref.get_ref()):
-			print("false 2...")
 			return false
 		else:
-			print("true...")
 			return true
 	else:
 		return false

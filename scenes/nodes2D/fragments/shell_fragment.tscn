@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dilauxuygkkl4"]
+
+[ext_resource type="Script" uid="uid://dkyxefjaexbom" path="res://scenes/nodes2D/fragments/shell_fragment.gd" id="1_1yduo"]
+[ext_resource type="Texture2D" uid="uid://cja5ii5i6uole" path="res://art/fragments/fragment_1.png" id="1_xrnlv"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1yduo"]
+bounce = 0.1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f61wl"]
+size = Vector2(8, 8)
+
+[node name="ShellFragment" type="RigidBody2D" unique_id=2000680030]
+collision_layer = 8
+collision_mask = 2
+physics_material_override = SubResource("PhysicsMaterial_1yduo")
+script = ExtResource("1_1yduo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1898379118]
+unique_name_in_owner = true
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_xrnlv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1587851015]
+shape = SubResource("RectangleShape2D_f61wl")

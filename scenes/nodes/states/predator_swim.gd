@@ -26,7 +26,6 @@ func Update(delta):
 		ChangeTarget()
 
 func ChangeTarget():
-	print("change target ", count)
 	var delta = Vector2(randf_range(100, 500) * [-1.0, 1.0].pick_random(), randf_range(100, 500) * [-1.0, 1.0].pick_random())
 	var new_target: Vector2 = move_component.global_position + delta
 	move_component.SetTargetPosition(new_target)

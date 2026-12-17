@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dab45lmr51wrw"]
+
+[ext_resource type="PackedScene" uid="uid://b7vb21akx2yeg" path="res://scenes/nodes2D/crabs/crab.tscn" id="1_j5dnt"]
+[ext_resource type="PackedScene" uid="uid://db1m8xih5h27k" path="res://scenes/nodes2D/crabs/rally_component.tscn" id="2_7usl1"]
+
+[node name="Player" unique_id=649796483 instance=ExtResource("1_j5dnt")]
+z_index = 1
+collision_layer = 16
+collision_mask = 3
+deceleration = 100.0
+max_life = 30
+move_speed = 300.0
+shell_fragments = 0
+
+[node name="RallyComponent" parent="." index="0" unique_id=901614202 instance=ExtResource("2_7usl1")]
+
+[node name="Camera2D" type="Camera2D" parent="." index="5" unique_id=512657892]

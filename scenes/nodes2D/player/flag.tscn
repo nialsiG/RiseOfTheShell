@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://gkqhn813ftvc"]
+
+[ext_resource type="Texture2D" uid="uid://dscf3p2t0xi71" path="res://art/flag.png" id="1_bdcus"]
+
+[node name="Flag" type="Node2D" unique_id=2023318319]
+scale = Vector2(0.3, 0.3)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=88985447]
+position = Vector2(3.3333333, -46.666664)
+texture = ExtResource("1_bdcus")

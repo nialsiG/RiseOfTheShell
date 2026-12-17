@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://db1m8xih5h27k"]
+
+[ext_resource type="Script" uid="uid://bxk6bx0bv8d0l" path="res://scenes/nodes2D/crabs/rally_component.gd" id="1_k0rxy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_crure"]
+radius = 136.23509
+
+[node name="RallyComponent" type="Node2D" unique_id=901614202]
+script = ExtResource("1_k0rxy")
+
+[node name="RallyArea2D" type="Area2D" parent="." unique_id=1590750848]
+collision_layer = 0
+collision_mask = 4
+
+[node name="RallyCollisionShape2D" type="CollisionShape2D" parent="RallyArea2D" unique_id=419480689]
+shape = SubResource("CircleShape2D_crure")
+debug_color = Color(0.8308428, 0.39368165, 0.057126284, 0.41960785)
+
+[connection signal="body_entered" from="RallyArea2D" to="." method="_on_rally_area_2d_body_entered"]

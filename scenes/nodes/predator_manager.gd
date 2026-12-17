@@ -5,9 +5,18 @@ class_name PredatorManager
 
 @onready var timer: Timer = $Timer
 
-func _ready():
-	#timer.start(spawn_time)
-	timer.timeout.connect(Spawn)
+var spawn_rate: int
 
-func Spawn():
-	SignalManager.SpawnPredator.emit()
+
+func _ready():
+	SignalManager.StartGame.connect(Initiate)
+
+func Initiate():
+	spawn_rate = 1
+	timer.start(spawn_time)
+	timer.timeout.connect(Spawn.bind(spawn_rate))
+	Spawn(30)
+
+func Spawn(amount: int):
+	for i in amount:
+		SignalManager.SpawnPredator.emit()

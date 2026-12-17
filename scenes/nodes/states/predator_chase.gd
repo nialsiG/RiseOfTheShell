@@ -21,10 +21,12 @@ func PhysicsUpdate(delta: float):
 		return
 	move_component.SetTarget(move_component.current_target)
 	move_component.Move(delta)
+	timer += delta
+	if timer > 1.0:
+		FindClosestPrey()
 
 func OnTargetReached(target: Node2D):
 	if move_component.CheckTarget():
-		print("target reached !!!")
 		transition.emit("PredatorAttack")
 
 func FindClosestPrey():
