@@ -10,6 +10,7 @@ class_name Crab
 @export var move_speed: float = 100.0
 @export var shell_fragments: int = 3
 @export var invincible_time: float = 1.0
+@export var projectile_resource: ProjectileResource
 
 @onready var animation_component: Node2D = %AnimationComponent
 @onready var spine_component: SpineComponent = %SpineComponent
@@ -21,6 +22,7 @@ class_name Crab
 var leader: CharacterBody2D
 var current_life: int
 var is_invincible: bool = false
+var can_shoot: bool = false
 
 signal MoveSignal(destination: float)
 signal AttackSignal(target: Vector2)
@@ -40,6 +42,7 @@ func Initiate():
 		healthbar.hide()
 	else:
 		healthbar.show()
+		can_shoot = true
 		add_to_group("player")
 
 func SetLeader(crab: Crab):
@@ -49,6 +52,7 @@ func SetLeader(crab: Crab):
 	# activate
 	add_to_group("preys")
 	state_machine.TransitionToState("CrabIdle")
+	can_shoot = true
 
 func OnSelectUpgrade(resource: UpgradeResource):
 	spine_component.SetSkin(resource.skin)
@@ -61,8 +65,16 @@ func MoveTo(x: float):
 		MoveSignal.emit(x)
 
 func Attack(target: Vector2):
+	if !can_shoot:
+		return
+	print("attack!")
 	if is_leader:
 		AttackSignal.emit(target)
+	SignalManager.SpawnProjectile.emit(global_position, get_global_mouse_position(), projectile_resource)
+	can_shoot = false
+	#await projectile_resource.rate
+	await get_tree().create_timer(0.7).timeout
+	can_shoot = true
 
 
 func Hit(amount: int):

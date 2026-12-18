@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b670px5paaikn"]
+
+[ext_resource type="PackedScene" uid="uid://clcjc1uijoe00" path="res://scenes/nodes2D/projectiles/projectile.tscn" id="1_dbhag"]
+[ext_resource type="Texture2D" uid="uid://bbatd7cjkoxvb" path="res://art/rock.png" id="2_78b3h"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x0eu4"]
+radius = 24.0
+
+[node name="Rock" unique_id=914626268 instance=ExtResource("1_dbhag")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=540148226]
+texture = ExtResource("2_78b3h")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=687076827]
+shape = SubResource("CircleShape2D_x0eu4")

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://iiale21duga" path="res://scenes/nodes2D/crabs/crab.gd" id="1_cpkae"]
 [ext_resource type="PackedScene" uid="uid://c1k3hrw8wpf2w" path="res://scenes/nodes2D/crabs/crab_move_component.tscn" id="2_7pcwr"]
+[ext_resource type="Resource" uid="uid://bmh88ftc7nyjk" path="res://resources/data/projectiles/resources/urchin.tres" id="2_fhu5r"]
 [ext_resource type="SpineSkeletonDataResource" uid="uid://ddy6us4vk0byd" path="res://art/Palaeopagurus/paleopagurus_spine_skeleton_data_resource.tres" id="2_j5j0p"]
 [ext_resource type="Script" uid="uid://cgtyfbwpkcsn1" path="res://scenes/nodes2D/predators/spine_component.gd" id="3_lpdl2"]
 [ext_resource type="Script" uid="uid://b40608g6c2887" path="res://scenes/nodes/state_machine.gd" id="4_a0w60"]
@@ -55,6 +56,7 @@ _data = {
 collision_layer = 20
 collision_mask = 7
 script = ExtResource("1_cpkae")
+projectile_resource = ExtResource("2_fhu5r")
 
 [node name="CrabMoveComponent" parent="." unique_id=881577581 instance=ExtResource("2_7pcwr")]
 unique_name_in_owner = true
@@ -93,6 +95,8 @@ script = ExtResource("7_lpdl2")
 
 [node name="Healthbar" parent="." unique_id=1260660606 instance=ExtResource("7_4r0cs")]
 unique_name_in_owner = true
+offset_top = -50.0
+offset_bottom = -44.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=510154116]
 unique_name_in_owner = true

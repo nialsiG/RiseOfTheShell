@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ch80nvhuor1i1"]
+
+[ext_resource type="PackedScene" uid="uid://clcjc1uijoe00" path="res://scenes/nodes2D/projectiles/projectile.tscn" id="1_hpdqx"]
+[ext_resource type="Texture2D" uid="uid://dxf34gc3jaj7m" path="res://art/pebble.png" id="2_u5exn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x0eu4"]
+radius = 9.0
+
+[node name="Pebble" unique_id=914626268 instance=ExtResource("1_hpdqx")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=540148226]
+position = Vector2(0, 0)
+texture = ExtResource("2_u5exn")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=687076827]
+shape = SubResource("CircleShape2D_x0eu4")

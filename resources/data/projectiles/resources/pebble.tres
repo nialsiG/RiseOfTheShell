@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ProjectileResource" format=3 uid="uid://cqn47l4fch41g"]
+
+[ext_resource type="Script" uid="uid://goxn7omvv7x5" path="res://resources/data/projectiles/projectile_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+speed = 700.0
+weight = 1.0
+longevity = 2.0
+rate_per_second = 1.5
+impact_damage = 1
+metadata/_custom_type_script = "uid://goxn7omvv7x5"

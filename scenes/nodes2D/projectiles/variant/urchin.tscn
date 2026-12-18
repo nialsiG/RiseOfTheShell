@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d3cn64d6uveil"]
+
+[ext_resource type="PackedScene" uid="uid://clcjc1uijoe00" path="res://scenes/nodes2D/projectiles/projectile.tscn" id="1_7qjwl"]
+[ext_resource type="Texture2D" uid="uid://bt4auo1f130ee" path="res://art/ursin.png" id="2_x0eu4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h2hod"]
+radius = 19.026299
+
+[node name="Urchin" unique_id=914626268 instance=ExtResource("1_7qjwl")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=540148226]
+position = Vector2(0, 0)
+texture = ExtResource("2_x0eu4")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=687076827]
+shape = SubResource("CircleShape2D_h2hod")

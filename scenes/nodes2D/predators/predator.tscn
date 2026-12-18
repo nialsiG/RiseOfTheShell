@@ -10,12 +10,13 @@
 [ext_resource type="Script" uid="uid://c7tty08qtblo2" path="res://scenes/nodes/states/predator_chase.gd" id="8_2ofv5"]
 [ext_resource type="Script" uid="uid://cuorjrnhhku3g" path="res://scenes/nodes/states/predator_attack.gd" id="9_n4k44"]
 [ext_resource type="Script" uid="uid://bh40jamdvdouo" path="res://scenes/nodes/states/predator_swim.gd" id="10_5geoa"]
+[ext_resource type="PackedScene" uid="uid://bggtqilpiexsj" path="res://scenes/controls/healthbar/healthbar.tscn" id="11_n4k44"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_f61wl"]
 radius = 27.073973
 
 [node name="Predator" type="CharacterBody2D" unique_id=1719299816]
-collision_layer = 0
+collision_layer = 32
 collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_rb5bk")
@@ -75,5 +76,10 @@ script = ExtResource("8_2ofv5")
 
 [node name="PredatorAttack" type="Node" parent="StateMachine" unique_id=221822886]
 script = ExtResource("9_n4k44")
+
+[node name="HealthBar" parent="." unique_id=1260660606 instance=ExtResource("11_n4k44")]
+unique_name_in_owner = true
+offset_top = -41.0
+offset_bottom = -35.0
 
 [connection signal="body_entered" from="SpineComponent/AttackComponent/HurtBox" to="SpineComponent/AttackComponent" method="_on_hurt_box_body_entered"]

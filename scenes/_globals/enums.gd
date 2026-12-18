@@ -12,3 +12,9 @@ enum sound_effects {
 	HIT,
 	GAME_OVER
 }
+
+enum projectiles {
+	PEBBLE,
+	ROCK,
+	URCHIN
+}
