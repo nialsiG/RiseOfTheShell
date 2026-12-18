@@ -1,7 +1,8 @@
 extends Node
 
 enum soundtracks {
-	MAIN
+	MAIN,
+	MENU
 }
 
 enum sound_effects {
